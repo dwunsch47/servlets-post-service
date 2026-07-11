@@ -2,24 +2,15 @@ package ru.netology.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import ru.netology.controller.PostController;
-import ru.netology.repository.PostRepositoryImpl;
-import ru.netology.service.PostService;
+import org.springframework.http.converter.json.GsonHttpMessageConverter;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter;
 
 @Configuration
 public class AppConfig {
     @Bean
-    public PostController postController() {
-        return new PostController(postService());
-    }
-
-    @Bean
-    public PostService postService() {
-        return new PostService(postRepository());
-    }
-
-    @Bean
-    public PostRepositoryImpl postRepository() {
-        return new PostRepositoryImpl();
+    public RequestMappingHandlerAdapter requestMappingHandlerAdapter() {
+        final var bean = new RequestMappingHandlerAdapter();
+        bean.getMessageConverters().add(new GsonHttpMessageConverter());
+        return bean;
     }
 }
